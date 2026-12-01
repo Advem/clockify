@@ -1,0 +1,18 @@
+{
+  "defaults": {
+    "project": "Your Project Name",
+    "start": "09:00",
+    "hours": 8,
+    "description": "Development",
+    "billable": true
+  },
+  "workdays": {
+    "from": "2026-10-01",
+    "to": "2026-10-31",
+    "skip": ["2026-10-14"]
+  },
+  "entries": [
+    { "date": "2026-10-14", "start": "09:00", "end": "13:00", "description": "Code review" },
+    { "date": "2026-10-14", "start": "13:30", "hours": 3.5, "project": "Other Project", "task": "Meetings" }
+  ]
+}

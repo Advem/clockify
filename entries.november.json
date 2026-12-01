@@ -1,0 +1,325 @@
+{
+  "defaults": {
+    "project": "1037 Robox RTC Supervista (IT)",
+    "task": "Programming",
+    "description": "ROBOX Development"
+  },
+  "entries": [
+    {
+      "date": "2026-11-03",
+      "start": "09:00",
+      "end": "12:15"
+    },
+    {
+      "date": "2026-11-03",
+      "start": "12:15",
+      "end": "12:45",
+      "description": "Daily ROBOX",
+      "task": "Meetings"
+    },
+    {
+      "date": "2026-11-03",
+      "start": "12:45",
+      "end": "18:00"
+    },
+    {
+      "date": "2026-11-04",
+      "start": "10:00",
+      "end": "12:15"
+    },
+    {
+      "date": "2026-11-04",
+      "start": "12:15",
+      "end": "12:45",
+      "description": "Daily ROBOX",
+      "task": "Meetings"
+    },
+    {
+      "date": "2026-11-04",
+      "start": "12:45",
+      "end": "18:00"
+    },
+    {
+      "date": "2026-11-05",
+      "start": "11:00",
+      "end": "12:15",
+      "task": "UX/UI",
+      "description": "ROBOX Design"
+    },
+    {
+      "date": "2026-11-05",
+      "start": "12:15",
+      "end": "12:45",
+      "description": "Daily ROBOX",
+      "task": "Meetings"
+    },
+    {
+      "date": "2026-11-05",
+      "start": "12:45",
+      "end": "19:00",
+      "task": "UX/UI",
+      "description": "ROBOX Design"
+    },
+    {
+      "date": "2026-11-06",
+      "start": "12:00",
+      "end": "12:15",
+      "task": "UX/UI",
+      "description": "ROBOX Design"
+    },
+    {
+      "date": "2026-11-06",
+      "start": "12:15",
+      "end": "12:45",
+      "description": "Daily ROBOX",
+      "task": "Meetings"
+    },
+    {
+      "date": "2026-11-06",
+      "start": "12:45",
+      "end": "18:00",
+      "task": "UX/UI",
+      "description": "ROBOX Design"
+    },
+    {
+      "date": "2026-11-07",
+      "start": "11:00",
+      "end": "15:00",
+      "task": "UX/UI",
+      "description": "ROBOX Design"
+    },
+    {
+      "date": "2026-11-07",
+      "start": "15:00",
+      "end": "18:00"
+    },
+    {
+      "date": "2026-11-09",
+      "start": "10:00",
+      "end": "12:15"
+    },
+    {
+      "date": "2026-11-09",
+      "start": "12:15",
+      "end": "12:45",
+      "description": "Daily ROBOX",
+      "task": "Meetings"
+    },
+    {
+      "date": "2026-11-09",
+      "start": "12:45",
+      "end": "15:00"
+    },
+    {
+      "date": "2026-11-09",
+      "start": "19:00",
+      "end": "22:00"
+    },
+    {
+      "date": "2026-11-10",
+      "start": "11:00",
+      "end": "12:15"
+    },
+    {
+      "date": "2026-11-10",
+      "start": "12:15",
+      "end": "12:45",
+      "description": "Daily ROBOX",
+      "task": "Meetings"
+    },
+    {
+      "date": "2026-11-10",
+      "start": "12:45",
+      "end": "22:00",
+      "task": "UX/UI",
+      "description": "ROBOX Design"
+    },
+    {
+      "date": "2026-11-12",
+      "start": "10:00",
+      "end": "12:15"
+    },
+    {
+      "date": "2026-11-12",
+      "start": "12:15",
+      "end": "12:45",
+      "description": "Daily ROBOX",
+      "task": "Meetings"
+    },
+    {
+      "date": "2026-11-12",
+      "start": "12:45",
+      "end": "17:00"
+    },
+    {
+      "date": "2026-11-13",
+      "start": "10:00",
+      "end": "12:15"
+    },
+    {
+      "date": "2026-11-13",
+      "start": "12:15",
+      "end": "12:45",
+      "description": "Daily ROBOX",
+      "task": "Meetings"
+    },
+    {
+      "date": "2026-11-13",
+      "start": "12:45",
+      "end": "19:00"
+    },
+    {
+      "date": "2026-11-14",
+      "start": "11:00",
+      "end": "19:00"
+    },
+    {
+      "date": "2026-11-15",
+      "start": "12:00",
+      "end": "18:00"
+    },
+    {
+      "date": "2026-11-16",
+      "start": "14:00",
+      "end": "20:00",
+      "task": "UX/UI",
+      "description": "ROBOX Design"
+    },
+    {
+      "date": "2026-11-17",
+      "start": "09:00",
+      "end": "12:15",
+      "task": "UX/UI",
+      "description": "ROBOX Design"
+    },
+    {
+      "date": "2026-11-17",
+      "start": "12:15",
+      "end": "12:45",
+      "description": "Daily ROBOX",
+      "task": "Meetings"
+    },
+    {
+      "date": "2026-11-17",
+      "start": "12:45",
+      "end": "18:00",
+      "task": "UX/UI",
+      "description": "ROBOX Design"
+    },
+    {
+      "date": "2026-11-20",
+      "start": "10:00",
+      "end": "19:00",
+      "task": "UX/UI",
+      "description": "ROBOX Design"
+    },
+    {
+      "date": "2026-11-23",
+      "start": "09:30",
+      "end": "12:00",
+      "task": "UX/UI",
+      "description": "ROBOX Design"
+    },
+    {
+      "date": "2026-11-23",
+      "start": "12:00",
+      "end": "12:30",
+      "description": "Daily ROBOX",
+      "task": "Meetings"
+    },
+    {
+      "date": "2026-11-23",
+      "start": "12:30",
+      "end": "15:30",
+      "task": "UX/UI",
+      "description": "ROBOX Design"
+    },
+    {
+      "date": "2026-11-23",
+      "start": "19:00",
+      "end": "23:00",
+      "task": "UX/UI",
+      "description": "ROBOX Design"
+    },
+    {
+      "date": "2026-11-24",
+      "start": "00:00",
+      "end": "03:00",
+      "task": "UX/UI",
+      "description": "ROBOX Design"
+    },
+    {
+      "date": "2026-11-24",
+      "start": "11:00",
+      "end": "12:15"
+    },
+    {
+      "date": "2026-11-24",
+      "start": "12:15",
+      "end": "13:00",
+      "description": "Daily ROBOX",
+      "task": "Meetings"
+    },
+    {
+      "date": "2026-11-24",
+      "start": "17:00",
+      "end": "21:00"
+    },
+    {
+      "date": "2026-11-25",
+      "start": "10:00",
+      "end": "12:15"
+    },
+    {
+      "date": "2026-11-25",
+      "start": "12:15",
+      "end": "12:45",
+      "description": "Daily ROBOX",
+      "task": "Meetings"
+    },
+    {
+      "date": "2026-11-25",
+      "start": "12:45",
+      "end": "16:00"
+    },
+    {
+      "date": "2026-11-26",
+      "start": "11:00",
+      "end": "12:15"
+    },
+    {
+      "date": "2026-11-26",
+      "start": "12:15",
+      "end": "12:30",
+      "description": "Daily ROBOX",
+      "task": "Meetings"
+    },
+    {
+      "date": "2026-11-26",
+      "start": "12:30",
+      "end": "19:00"
+    },
+    {
+      "date": "2026-11-27",
+      "start": "10:00",
+      "end": "18:00"
+    },
+    {
+      "date": "2026-11-30",
+      "start": "12:00",
+      "end": "13:00",
+      "description": "Daily ROBOX",
+      "task": "Meetings"
+    },
+    {
+      "date": "2026-11-30",
+      "start": "13:00",
+      "end": "16:00"
+    },
+    {
+      "date": "2026-11-30",
+      "start": "18:00",
+      "end": "22:00"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "clockify-timesheet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "info": "tsx --env-file=.env src/info.ts",
+    "fill": "tsx --env-file=.env src/fill.ts",
+    "export": "tsx --env-file=.env src/export.ts",
+    "view": "tsx src/view.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}
