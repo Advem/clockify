@@ -128,6 +128,11 @@ const page = /* html */ `<!DOCTYPE html>
   .axis { position: relative; height: 20px; }
   .axis span { position: absolute; transform: translateX(-50%); color: var(--muted); font-size: 11px; }
   .error { color: #d70015; }
+  .norm b { color: var(--fg); font-weight: 600; }
+  .over { color: #c93400; } .under { color: #0071e3; }
+  .holiday .label { color: #d70015; }
+  button { font: inherit; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 </style>
 </head>
 <body>
@@ -135,11 +140,46 @@ const page = /* html */ `<!DOCTYPE html>
   <h1>Timesheet</h1>
   <select id="month"></select>
   <span class="summary" id="summary"></span>
+  <span class="summary norm" id="norm"></span>
+  <button id="fullDay" type="button" aria-pressed="false" title="Show the whole day, 00 to 24">Full day</button>
 </header>
 <div class="legend" id="legend"></div>
 <div id="chart"></div>
 <script>
-const FROM = 7 * 60, TO = 22 * 60; // visible hours
+// Visible hours: 07-22 by default, 00-24 with the Full day toggle (remembered in this browser).
+let fullDay = localStorage.getItem("fullDay") === "1";
+let FROM, TO;
+const setRange = () => { FROM = fullDay ? 0 : 7 * 60; TO = fullDay ? 24 * 60 : 22 * 60; };
+setRange();
+
+// Polish public holidays (ustawa o dniach wolnych od pracy; 24 Dec is a holiday from 2025).
+function easter(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(y, month - 1, day);
+}
+const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+function polishHolidays(y) {
+  const fixed = ["01-01", "01-06", "05-01", "05-03", "08-15", "11-01", "11-11", "12-25", "12-26"];
+  if (y >= 2025) fixed.push("12-24");
+  const set = new Set(fixed.map((md) => y + "-" + md));
+  const e = easter(y);
+  for (const offset of [0, 1, 49, 60]) set.add(iso(new Date(y, e.getMonth(), e.getDate() + offset))); // Easter, Easter Monday, Pentecost, Corpus Christi
+  return set;
+}
+// Wymiar czasu pracy: 8h x (weekdays that are not holidays), minus 8h for each holiday that falls on a Saturday.
+function workingNorm(y, m) {
+  const holidays = polishHolidays(y);
+  let days = 0, saturdayHolidays = 0;
+  for (let d = 1; d <= new Date(y, m, 0).getDate(); d++) {
+    const date = new Date(y, m - 1, d), wd = date.getDay(), h = holidays.has(iso(date));
+    if (wd >= 1 && wd <= 5 && !h) days++;
+    if (wd === 6 && h) saturdayHolidays++;
+  }
+  return { days: days - saturdayHolidays, hours: (days - saturdayHolidays) * 8, saturdayHolidays, holidays };
+}
 const palette = ["#0071e3", "#34c759", "#ff9500", "#af52de", "#ff2d55", "#5ac8fa", "#ffcc00", "#8e8e93"];
 // Fixed colours for the usual categories, so they look the same in every month.
 const colors = new Map([["ROBOX Development", "#0071e3"], ["ROBOX Design", "#34c759"], ["Daily ROBOX", "#ff9500"]]);
@@ -189,6 +229,12 @@ async function render() {
   const daysInMonth = new Date(y, m, 0).getDate();
   const total = [...byCategory.values()].reduce((a, b) => a + b, 0);
   summary.textContent = hours(total) + " over " + byDay.size + " days, " + data.length + " entries";
+  const norm = workingNorm(y, m), diff = total - norm.hours * 60;
+  const normEl = document.getElementById("norm");
+  normEl.innerHTML = "";
+  normEl.title = "Polish working-time norm: 8h per working day, minus 8h for every holiday on a Saturday";
+  normEl.append("Norm ", el("b", "", norm.hours + "h"), " (" + norm.days + " days" + (norm.saturdayHolidays ? ", incl. " + norm.saturdayHolidays + " day off for a Saturday holiday" : "") + ") · ",
+    el("b", diff > 0 ? "over" : diff < 0 ? "under" : "", (diff > 0 ? "+" : diff < 0 ? "−" : "±") + hours(Math.abs(diff))));
 
   for (const [k, v] of [...byCategory.entries()].sort((a, b) => b[1] - a[1])) {
     const s = el("span"); const i = el("i"); i.style.background = colorFor(k);
@@ -206,8 +252,10 @@ async function render() {
     const weekend = day.getDay() === 0 || day.getDay() === 6;
     const entries = (byDay.get(date) ?? []).sort((a, b) => a.start.localeCompare(b.start));
     const dayTotal = entries.reduce((a, e) => a + minutes(e.end) - minutes(e.start), 0);
-    const rowCls = (weekend ? " weekend" : "") + (entries.length ? "" : " empty");
-    const label = el("div", "label" + rowCls, day.toLocaleDateString("en-GB", { weekday: "short" }) + " " + d);
+    const holiday = norm.holidays.has(date);
+    const rowCls = (weekend || holiday ? " weekend" : "") + (entries.length ? "" : " empty");
+    const label = el("div", "label" + rowCls, day.toLocaleDateString("en-GB", { weekday: "short" }) + " " + d + (holiday ? " ·" : ""));
+    if (holiday) { label.style.color = "#d70015"; label.title = "Public holiday"; }
     const track = el("div", "track" + rowCls);
     for (let h = FROM; h <= TO; h += 60) { const line = el("div", "hour"); line.style.left = pct(h) + "%"; track.append(line); }
     for (const e of entries) {
@@ -226,6 +274,15 @@ async function render() {
 }
 
 select.addEventListener("change", render);
+const fullDayButton = document.getElementById("fullDay");
+fullDayButton.setAttribute("aria-pressed", String(fullDay));
+fullDayButton.addEventListener("click", () => {
+  fullDay = !fullDay;
+  localStorage.setItem("fullDay", fullDay ? "1" : "0");
+  fullDayButton.setAttribute("aria-pressed", String(fullDay));
+  setRange();
+  render();
+});
 window.addEventListener("focus", render); // pick up edits to the JSON when you come back to the tab
 loadFiles();
 </script>
